@@ -1,0 +1,33 @@
+{
+  "f1": {
+    "paragraph_count": 186,
+    "table_count": 18,
+    "images": [
+      {
+        "file": "public/images/f1/source-01.png",
+        "bytes": 65511,
+        "width": 1657,
+        "height": 669,
+        "format": "PNG"
+      }
+    ]
+  },
+  "nike": {
+    "paragraph_count": 93,
+    "table_count": 16,
+    "images": []
+  },
+  "dimoo": {
+    "paragraph_count": 150,
+    "table_count": 22,
+    "images": [
+      {
+        "file": "public/images/dimoo/source-01.png",
+        "bytes": 54137,
+        "width": 1260,
+        "height": 542,
+        "format": "PNG"
+      }
+    ]
+  }
+}

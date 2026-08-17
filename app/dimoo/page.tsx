@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PortfolioShell } from "@/components/PortfolioShell";
+import { ProjectHero, ProjectMeta, ProjectNav } from "@/components/ProjectParts";
+import { FoldNight, StoryboardSequence } from "@/components/ProjectInteractions";
+import { projectDetails } from "@/data/portfolioData";
+
+export const metadata: Metadata = { title: "DIMOO / Fold the Night" };
+const project = projectDetails.dimoo;
+
+export default function DimooPage() {
+  return (
+    <PortfolioShell theme="dimoo">
+      <main className="project-page dimoo-page page-enter">
+        <ProjectHero project={project}><FoldNight /></ProjectHero>
+        <ProjectMeta items={project.meta} />
+
+        <section className="project-section story-premise">
+          <p className="eyebrow">01 / Story premise</p>
+          <div><h2>Before dawn, the whole night becomes small enough to keep.</h2><p>{project.premise}</p><p className="story-en">“Dreams do not disappear. They are simply kept safe.”</p></div>
+        </section>
+
+        <section className="project-section script-section">
+          <header><p className="eyebrow">02 / 30-second structure</p><h2>A quiet visual poem<br />in seven beats.</h2></header>
+          <ol className="script-timeline">{project.timeline.map((step, index) => <li key={step.time}><span>{step.time}</span><i /><div><b>{step.title}</b><p>{step.note}</p></div>{index < project.timeline.length - 1 && <em aria-hidden="true">→</em>}</li>)}</ol>
+        </section>
+
+        <section className="project-section storyboard-section" id="storyboard">
+          <header><p className="eyebrow">03 / Storyboard sequence</p><h2>20-shot presentation board.</h2><p>The attached proposal provides 13 scripted shots but no embedded storyboard frames. The remaining seven slots are explicitly reserved for the missing image sequence, rather than filled with invented work.</p></header>
+          <StoryboardSequence shots={project.shots} />
+        </section>
+
+        <section className="project-section material-section">
+          <header><p className="eyebrow">04 / Material study</p><h2>Emotion needs<br />physical rules.</h2></header>
+          <div className="material-grid">{project.materials.map((item, index) => <article key={item.name} className={`material-${index + 1}`}><div aria-hidden="true"><i /><b /></div><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
+          <figure className="source-figure dimoo-source"><Image src="/images/dimoo/source-01.png" alt="DIMOO folding rule diagram showing lift, fold, keep and reopen" width={1260} height={542} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" /><figcaption>Source artifact / The folding rule from the attached proposal.</figcaption></figure>
+        </section>
+
+        <section className="project-section production-section">
+          <header><p className="eyebrow">05 / AIGC production workflow</p><h2>Build continuity<br />before spectacle.</h2></header>
+          <ol className="production-steps">{project.production.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}</ol>
+          <div className="continuity-bible"><div><p className="eyebrow">Continuity bible</p><h3>One room. One fold direction. One material logic.</h3></div><ul><li>05:59 → 06:00, night never returns</li><li>Moon enters the first crease and does not reappear</li><li>DIMOO remains 12–16 cm across every shot</li><li>Blue square remains 4 cm with a soft glowing edge</li></ul></div>
+        </section>
+
+        <section className="project-section outcome-section dimoo-outcome">
+          <div><p className="eyebrow">06 / Final reflection</p><h2>AI makes wonder.<br />People give it meaning.</h2></div>
+          <div className="outcome-copy"><p>The project is valuable not because it generates a night sky, but because it turns one impossible material rule into a complete emotional story. The most important frame is not the city-scale fold; it is the small gesture of pressing the pocket flat.</p><blockquote>“Restraint carries more feeling than another layer of spectacle.”</blockquote><p>Next: replace the 20 storyboard placeholders with the approved frame sequence, validate character consistency, and test the fold interaction against the final shot geometry.</p></div>
+        </section>
+        <ProjectNav previous={{ href: "/nike", label: "Nike" }} next={{ href: "/f1", label: "F1" }} />
+      </main>
+    </PortfolioShell>
+  );
+}
