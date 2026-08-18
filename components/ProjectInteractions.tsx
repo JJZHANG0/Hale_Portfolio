@@ -1,7 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { StoryboardShot } from "@/data/portfolioData";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function TelemetryLab() {
   const [x, setX] = useState(50);
@@ -55,8 +58,8 @@ export function StoryboardSequence({ shots }: { shots: StoryboardShot[] }) {
   }, [active, shots.length]);
   const shot = active === null ? null : shots[active];
   return <>
-    <div className="storyboard-controls"><button className="button dimoo-button" type="button" onClick={() => { setActive(0); setPlaying(true); }}>Play sequence <span>▶</span></button><p>20 frames / 1.1 sec per frame / Space to pause</p></div>
-    <div className="storyboard-grid">{shots.map((item, index) => <button type="button" key={item.number} className={item.missing ? "missing" : ""} onClick={() => setActive(index)}><span>{item.number}</span><div className={`storyboard-frame sb-${(index % 7) + 1}`}><i /><b>{item.missing ? "FRAME NEEDED" : item.time}</b></div><strong>{item.title}</strong></button>)}</div>
-    {shot && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`Storyboard shot ${shot.number}`}><button ref={closeButtonRef} className="lightbox-close" type="button" onClick={() => { setActive(null); setPlaying(false); }} aria-label="Close lightbox">Close ×</button><button className="lightbox-prev" type="button" onClick={() => setActive((active! - 1 + shots.length) % shots.length)} aria-label="Previous shot">←</button><div className="lightbox-content"><div className={`lightbox-frame sb-${((active ?? 0) % 7) + 1}`}><i /><span>{shot.missing ? "STORYBOARD ASSET NEEDED" : `SHOT ${shot.number}`}</span></div><div><p className="eyebrow">Shot {shot.number} / {shot.time}</p><h3>{shot.title}</h3><dl><div><dt>Frame</dt><dd>{shot.frame}</dd></div><div><dt>Camera</dt><dd>{shot.camera}</dd></div><div><dt>Sound</dt><dd>{shot.sound}</dd></div><div><dt>Execution</dt><dd>{shot.note}</dd></div></dl><button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause sequence Ⅱ" : "Play sequence ▶"}</button></div></div><button className="lightbox-next" type="button" onClick={() => setActive((active! + 1) % shots.length)} aria-label="Next shot">→</button></div>}
+    <div className="storyboard-controls"><button className="button dimoo-button" type="button" onClick={() => { setActive(0); setPlaying(true); }}>Play sequence <span>▶</span></button><p>{shots.length} selected frames / 1.1 sec per frame / Space to pause</p></div>
+    <div className="storyboard-grid">{shots.map((item, index) => <button type="button" key={item.number} onClick={() => setActive(index)}><span>{item.number}</span><div className="storyboard-frame"><Image src={`${basePath}${item.image}`} alt={item.alt} fill sizes="(max-width: 768px) 46vw, 19vw" /><b>{item.time}</b></div><strong>{item.title}</strong></button>)}</div>
+    {shot && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`Storyboard shot ${shot.number}`}><button ref={closeButtonRef} className="lightbox-close" type="button" onClick={() => { setActive(null); setPlaying(false); }} aria-label="Close lightbox">Close ×</button><button className="lightbox-prev" type="button" onClick={() => setActive((active! - 1 + shots.length) % shots.length)} aria-label="Previous shot">←</button><div className="lightbox-content"><div className="lightbox-frame"><Image src={`${basePath}${shot.image}`} alt={shot.alt} fill priority sizes="(max-width: 768px) 84vw, 55vw" /><span>SHOT {shot.number}</span></div><div><p className="eyebrow">Shot {shot.number} / {shot.time}</p><h3>{shot.title}</h3><dl><div><dt>Frame</dt><dd>{shot.frame}</dd></div><div><dt>Camera</dt><dd>{shot.camera}</dd></div><div><dt>Sound</dt><dd>{shot.sound}</dd></div><div><dt>Execution</dt><dd>{shot.note}</dd></div></dl><button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause sequence Ⅱ" : "Play sequence ▶"}</button></div></div><button className="lightbox-next" type="button" onClick={() => setActive((active! + 1) % shots.length)} aria-label="Next shot">→</button></div>}
   </>;
 }

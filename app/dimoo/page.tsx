@@ -27,7 +27,7 @@ export default function DimooPage() {
         </section>
 
         <section className="project-section storyboard-section" id="storyboard">
-          <header><p className="eyebrow">03 / Storyboard sequence</p><h2>20-shot presentation board.</h2><p>The attached proposal provides 13 scripted shots but no embedded storyboard frames. The remaining seven slots are explicitly reserved for the missing image sequence, rather than filled with invented work.</p></header>
+          <header><p className="eyebrow">03 / Storyboard sequence</p><h2>18 selected visual frames.</h2><p>A curated narrative sequence developed from the generated DIMOO material—from the first lifted corner at 05:59 to the final preserved-dream message.</p></header>
           <StoryboardSequence shots={project.shots} />
         </section>
 
@@ -40,6 +40,10 @@ export default function DimooPage() {
         <section className="project-section production-section">
           <header><p className="eyebrow">05 / AIGC production workflow</p><h2>Build continuity<br />before spectacle.</h2></header>
           <ol className="production-steps">{project.production.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}</ol>
+          <div className="dimoo-process-grid">
+            <figure><Image src={`${basePath}/images/dimoo/process-board.png`} alt="DIMOO AIGC process board showing generated frames connected across a visual workflow canvas" width={1024} height={576} loading="lazy" sizes="(max-width: 768px) 100vw, 58vw" /><figcaption>Process evidence / Generation, selection and sequence mapping.</figcaption></figure>
+            <figure><Image src={`${basePath}/images/dimoo/character-turnaround.png`} alt="DIMOO character consistency sheet with front, side and back views" width={1000} height={666} loading="lazy" sizes="(max-width: 768px) 100vw, 34vw" /><figcaption>Character lock / Front, profile and back-view continuity reference.</figcaption></figure>
+          </div>
           <div className="continuity-bible"><div><p className="eyebrow">Continuity bible</p><h3>One room. One fold direction. One material logic.</h3></div><ul><li>05:59 → 06:00, night never returns</li><li>Moon enters the first crease and does not reappear</li><li>DIMOO remains 12–16 cm across every shot</li><li>Blue square remains 4 cm with a soft glowing edge</li></ul></div>
         </section>
 
