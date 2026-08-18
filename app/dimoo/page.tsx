@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { ProjectHero, ProjectMeta, ProjectNav } from "@/components/ProjectParts";
-import { FoldNight, StoryboardSequence } from "@/components/ProjectInteractions";
+import { DimooHero, StoryboardSequence } from "@/components/ProjectInteractions";
 import { projectDetails } from "@/data/portfolioData";
 
 export const metadata: Metadata = { title: "DIMOO / Fold the Night" };
@@ -13,7 +13,7 @@ export default function DimooPage() {
   return (
     <PortfolioShell theme="dimoo">
       <main className="project-page dimoo-page page-enter">
-        <ProjectHero project={project}><FoldNight /></ProjectHero>
+        <ProjectHero project={project} canvasLabel="Character study / DIMOO and the folded night"><DimooHero /></ProjectHero>
         <ProjectMeta items={project.meta} />
 
         <section className="project-section story-premise">
@@ -33,7 +33,7 @@ export default function DimooPage() {
 
         <section className="project-section material-section">
           <header><p className="eyebrow">04 / Material study</p><h2>Emotion needs<br />physical rules.</h2></header>
-          <div className="material-grid">{project.materials.map((item, index) => <article key={item.name} className={`material-${index + 1}`}><div aria-hidden="true"><i /><b /></div><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
+          <div className="material-grid">{project.materials.map((item, index) => <article key={item.name} className={`material-${index + 1}`}><div><Image src={`${basePath}${item.image}`} alt={item.alt} fill sizes="(max-width: 420px) 100vw, (max-width: 768px) 50vw, 20vw" /><span>0{index + 1}</span></div><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
           <figure className="source-figure dimoo-source"><Image src={`${basePath}/images/dimoo/source-01.png`} alt="DIMOO folding rule diagram showing lift, fold, keep and reopen" width={1260} height={542} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" /><figcaption>Source artifact / The folding rule from the attached proposal.</figcaption></figure>
         </section>
 
@@ -49,7 +49,7 @@ export default function DimooPage() {
 
         <section className="project-section outcome-section dimoo-outcome">
           <div><p className="eyebrow">06 / Final reflection</p><h2>AI makes wonder.<br />People give it meaning.</h2></div>
-          <div className="outcome-copy"><p>The project is valuable not because it generates a night sky, but because it turns one impossible material rule into a complete emotional story. The most important frame is not the city-scale fold; it is the small gesture of pressing the pocket flat.</p><blockquote>“Restraint carries more feeling than another layer of spectacle.”</blockquote><p>Next: replace the 20 storyboard placeholders with the approved frame sequence, validate character consistency, and test the fold interaction against the final shot geometry.</p></div>
+          <div className="outcome-copy"><p>The project is valuable not because it generates a night sky, but because it turns one impossible material rule into a complete emotional story. The most important frame is not the city-scale fold; it is the small gesture of pressing the pocket flat.</p><blockquote>“Restraint carries more feeling than another layer of spectacle.”</blockquote><p>Next: refine transitions between the selected frames, validate character scale across close-ups, and complete the edit and sound pass.</p></div>
         </section>
         <ProjectNav previous={{ href: "/nike", label: "Nike" }} next={{ href: "/f1", label: "F1" }} />
       </main>

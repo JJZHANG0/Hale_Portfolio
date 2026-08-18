@@ -30,7 +30,7 @@ export default function F1Page() {
         <section className="project-section research-section">
           <header><p className="eyebrow">02 / Visual research</p><h2>From racing evidence<br />to visual grammar.</h2></header>
           <div className="research-map f1-research">
-            {project.research.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+            {project.research.map((item, index) => <article key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div className="f1-research-image"><Image src={`${basePath}${item.image}`} alt={item.alt} fill sizes="(max-width: 768px) 50vw, 20vw" /></div><h3>{item.title}</h3><p>{item.text}</p></article>)}
             <div className="research-output"><span>OUTPUT</span><strong>WAIT → BURST<br />RISK → TRUST<br />NOISE → SILENCE</strong></div>
           </div>
           <figure className="source-figure">
@@ -41,15 +41,14 @@ export default function F1Page() {
 
         <section className="project-section experiment-section">
           <header><p className="eyebrow">03 / AIGC experiment</p><h2>A controlled experiment,<br />not a lucky prompt.</h2></header>
-          <PromptExperiment accent="red" />
+          <PromptExperiment accent="red" referenceImage={{ src: "/images/f1/selected/experiment-reference.png", alt: "Formula racing car isolated on an empty circuit at warm sunset" }} selectedImage={{ src: "/images/f1/selected/experiment-selected.png", alt: "Two Formula racing cars fighting for position in heavy rain" }} />
         </section>
 
         <section className="project-section motion-section">
           <header><p className="eyebrow">04 / Motion sequence</p><h2>60 seconds / 28 shots / 5 emotional states.</h2></header>
           <div className="motion-track">
-            {project.sequence.map((step, index) => <article key={step.time}><span>{step.time}</span><div className={`motion-frame frame-${index + 1}`}><i /></div><h3>{step.title}</h3><p>{step.note}</p></article>)}
+            {project.sequence.map((step) => <article key={step.time}><span>{step.time}</span><div className="motion-frame"><Image src={`${basePath}${step.image}`} alt={step.alt} fill sizes="(max-width: 768px) 70vw, 22vw" /></div><h3>{step.title}</h3><p>{step.note}</p></article>)}
           </div>
-          <p className="asset-note">Motion frames are presentation placeholders. Replace with approved keyframes or video exports in <code>/public/images/f1/</code>.</p>
         </section>
 
         <section className="project-section outcome-section">
@@ -57,7 +56,7 @@ export default function F1Page() {
           <div className="outcome-copy">
             <p>The final system is planned as a 60s master with 30s, 15s and 6s cutdowns, plus horizontal and vertical adaptations. AI is assigned to original worlds, atmosphere and motion previsualization; human direction owns continuity, racing logic, editing rhythm and every final brand decision.</p>
             <blockquote>“AI can create spectacle. Direction decides what the spectacle means.”</blockquote>
-            <p>Next iteration: validate the 28-shot animatic with a racing specialist, lock the vehicle bible, and replace every placeholder with approved, technically reviewed frames.</p>
+            <p>Next iteration: validate the 28-shot animatic with a racing specialist, lock the vehicle bible, and complete the edit, motion and sound pass with technically reviewed frames.</p>
           </div>
         </section>
         <ProjectNav previous={{ href: "/dimoo", label: "DIMOO" }} next={{ href: "/nike", label: "Nike" }} />

@@ -35,7 +35,7 @@ export function PortfolioShell({ children, theme = "home" }: { children: React.R
       <div id="main-content">{children}</div>
       <footer className="site-footer" id="contact">
         <div><p className="eyebrow">Let’s make something worth feeling.</p><h2>Available for internships<br />&amp; collaborations.</h2><a className="footer-email" href="#contact">{profile.email}</a></div>
-        <div className="footer-meta"><p>{profile.city} / {new Date().getFullYear()}</p><p>{profile.school}</p><div><a href="#contact" aria-label="Behance link placeholder">Behance ↗</a><a href="#contact" aria-label="Instagram link placeholder">Instagram ↗</a><a href="#contact" aria-label="Xiaohongshu link placeholder">小红书 ↗</a></div></div>
+        <div className="footer-meta"><p>{profile.city} / {profile.graduation}</p><p>{profile.school}</p><div><a href="#contact" aria-label="Behance link placeholder">Behance ↗</a><a href="#contact" aria-label="Instagram link placeholder">Instagram ↗</a><a href="#contact" aria-label="Xiaohongshu link placeholder">小红书 ↗</a></div></div>
       </footer>
     </div>
   );

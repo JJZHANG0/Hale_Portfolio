@@ -9,7 +9,7 @@ export default function Home() {
       <main className="page-enter home-page">
         <section className="home-hero" aria-labelledby="home-title">
           <div className="hero-copy">
-            <p className="eyebrow">Portfolio / {profile.graduation}</p>
+            <p className="eyebrow">Portfolio / {profile.graduation} / {profile.fullName}</p>
             <h1 id="home-title">
               <span>{profile.name}</span>
               <span className="hero-role">Creative Designer</span>
