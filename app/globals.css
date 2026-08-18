@@ -65,8 +65,8 @@ img { display: block; max-width: 100%; }
 .hero-index { position: absolute; z-index: 4; bottom: 36px; right: var(--pad); margin: 0; font: 10px var(--font-geist-mono), monospace; color: var(--muted); }
 .portrait-lab { align-self: stretch; min-height: 580px; position: relative; margin: 0; padding: 0; border: 0; background: #171717; overflow: hidden; cursor: crosshair; text-align: left; color: var(--paper); }
 .portrait-placeholder { position: absolute; inset: 8% 8% 0; background: #2b2b2b; overflow: hidden; filter: grayscale(1); }
-.portrait-placeholder::before { content: ""; position: absolute; width: 49%; aspect-ratio: 1; border-radius: 50%; top: 10%; left: 26%; background: #b9b9b6; box-shadow: -8px 4px 0 #656563; }
-.portrait-placeholder::after { content: ""; position: absolute; width: 72%; height: 65%; border-radius: 48% 48% 0 0; bottom: -12%; left: 14%; background: #787875; clip-path: polygon(20% 0, 75% 0, 100% 100%, 0 100%); }
+.portrait-placeholder img { object-fit: cover; object-position: 50% 32%; filter: grayscale(1) contrast(1.05); transition: transform .65s cubic-bezier(.2,.8,.2,1), filter .45s; }
+.portrait-lab:hover .portrait-placeholder img, .portrait-lab.active .portrait-placeholder img { transform: scale(1.018); filter: grayscale(1) contrast(1.12); }
 .portrait-placeholder i { position: absolute; z-index: 2; inset: 0; opacity: .22; background-image: radial-gradient(circle, #000 0 1px, transparent 1.2px); background-size: 6px 6px; mix-blend-mode: multiply; }
 .portrait-placeholder b { position: absolute; z-index: 3; inset: 0; background: linear-gradient(100deg, transparent 48%, rgba(255,255,255,.12) 50%, transparent 52%); transform: translateX(-100%); }
 .portrait-placeholder em { position: absolute; z-index: 4; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 7px, rgba(255,255,255,.05) 8px); opacity: 0; }

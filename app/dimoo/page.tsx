@@ -7,6 +7,7 @@ import { projectDetails } from "@/data/portfolioData";
 
 export const metadata: Metadata = { title: "DIMOO / Fold the Night" };
 const project = projectDetails.dimoo;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function DimooPage() {
   return (
@@ -33,7 +34,7 @@ export default function DimooPage() {
         <section className="project-section material-section">
           <header><p className="eyebrow">04 / Material study</p><h2>Emotion needs<br />physical rules.</h2></header>
           <div className="material-grid">{project.materials.map((item, index) => <article key={item.name} className={`material-${index + 1}`}><div aria-hidden="true"><i /><b /></div><h3>{item.name}</h3><p>{item.note}</p></article>)}</div>
-          <figure className="source-figure dimoo-source"><Image src="/images/dimoo/source-01.png" alt="DIMOO folding rule diagram showing lift, fold, keep and reopen" width={1260} height={542} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" /><figcaption>Source artifact / The folding rule from the attached proposal.</figcaption></figure>
+          <figure className="source-figure dimoo-source"><Image src={`${basePath}/images/dimoo/source-01.png`} alt="DIMOO folding rule diagram showing lift, fold, keep and reopen" width={1260} height={542} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" /><figcaption>Source artifact / The folding rule from the attached proposal.</figcaption></figure>
         </section>
 
         <section className="project-section production-section">

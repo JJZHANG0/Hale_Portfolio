@@ -7,6 +7,7 @@ import { projectDetails } from "@/data/portfolioData";
 
 export const metadata: Metadata = { title: "F1 / Beyond the Limit" };
 const project = projectDetails.f1;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export default function F1Page() {
   return (
@@ -33,7 +34,7 @@ export default function F1Page() {
             <div className="research-output"><span>OUTPUT</span><strong>WAIT → BURST<br />RISK → TRUST<br />NOISE → SILENCE</strong></div>
           </div>
           <figure className="source-figure">
-            <Image src="/images/f1/source-01.png" alt="F1 60-second audio-visual intensity curve from silence to lights out, rain, pit stop, final duel and aftermath" width={1657} height={669} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" />
+            <Image src={`${basePath}/images/f1/source-01.png`} alt="F1 60-second audio-visual intensity curve from silence to lights out, rain, pit stop, final duel and aftermath" width={1657} height={669} loading="lazy" sizes="(max-width: 900px) 100vw, 86vw" />
             <figcaption>Source artifact / Audio–visual intensity curve from the attached proposal.</figcaption>
           </figure>
         </section>
