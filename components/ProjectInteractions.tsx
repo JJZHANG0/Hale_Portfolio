@@ -16,9 +16,9 @@ export function TelemetryLab() {
   </div>;
 }
 
-export function BeforeAfter() {
+export function BeforeAfter({ generationImage, directionImage }: { generationImage: string; directionImage: string }) {
   const [value, setValue] = useState(52);
-  return <div className="before-after"><div className="compare-stage"><div className="generation-layer"><span>01 / GENERATION</span><strong>RAW MOVEMENT<br />UNRESOLVED SYSTEM</strong><i /></div><div className="direction-layer" style={{ clipPath: `inset(0 0 0 ${value}%)` }}><span>03 / FINAL DIRECTION</span><strong>½ STEP<br />CREATES SPACE</strong><i /></div><div className="compare-line" style={{ left: `${value}%` }}><span>↔</span></div></div><label>Compare generation and final direction<input type="range" min="10" max="90" value={value} onChange={(e) => setValue(Number(e.target.value))} /></label></div>;
+  return <div className="before-after"><div className="compare-stage"><div className="generation-layer"><Image src={`${basePath}${generationImage}`} alt="Wide generated football action frame before art-direction selection" fill sizes="(max-width: 768px) 100vw, 86vw" /><span>01 / WIDE EVIDENCE</span><strong>MOVEMENT<br />WITHOUT HIERARCHY</strong></div><div className="direction-layer" style={{ clipPath: `inset(0 0 0 ${value}%)` }}><Image src={`${basePath}${directionImage}`} alt="Selected football campaign frame showing a clear first-step advantage" fill sizes="(max-width: 768px) 100vw, 86vw" /><span>03 / FINAL DIRECTION</span><strong>½ STEP<br />CREATES SPACE</strong></div><div className="compare-line" style={{ left: `${value}%` }}><span>↔</span></div></div><label>Compare visual evidence and final direction<input type="range" min="10" max="90" value={value} onChange={(e) => setValue(Number(e.target.value))} /></label></div>;
 }
 
 export function DimooHero() {
