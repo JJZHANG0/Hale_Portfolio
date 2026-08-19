@@ -3,7 +3,7 @@ export const profile = {
   fullName: "朱子颢",
   school: "上海励滕伯克曼学校",
   city: "上海市 SHANGHAI",
-  email: "[邮箱]",
+  email: "2895263823@qq.com",
   graduation: "2027",
   statementEn: "I work across branding, moving image and generative AI, turning ideas into visual stories that can be seen, felt and experienced.",
 };

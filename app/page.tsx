@@ -44,7 +44,6 @@ export default function Home() {
                 </span>
                 <span className="project-tags">{project.capabilities.join(" · ")}</span>
                 <span className="project-arrow" aria-hidden="true">↗</span>
-                <span className="project-visual" aria-hidden="true"><i /><b /></span>
               </Link>
             ))}
           </div>

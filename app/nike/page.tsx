@@ -33,15 +33,17 @@ export default function NikePage() {
         <ProjectHero project={project} canvasLabel="Campaign key visual / First-step advantage"><div className="nike-hero-mark"><Image src={`${basePath}/images/nike/action-sprint.png`} alt="Football attacker in pink boots breaking into a sprint before the defender reacts" fill priority sizes="(max-width: 768px) 100vw, 52vw" /><div className="nike-hero-shade" aria-hidden="true" /><span>BEFORE</span><span>THEY</span><span>REACT</span></div></ProjectHero>
         <ProjectMeta items={project.meta} />
 
+        <ProjectFilmPreview index="01" title="NIKE / BEFORE THEY REACT" duration="50 SEC" src="/videos/nike-final.mp4" poster="/images/nike/action-sprint.png" />
+
         <section className="project-section nike-brief">
-          <header><p className="eyebrow">01 / The brief</p><h2>Turn “speed” into<br />a brand-owned decision.</h2></header>
+          <header><p className="eyebrow">02 / The brief</p><h2>Turn “speed” into<br />a brand-owned decision.</h2></header>
           <div className="brief-grid">{project.brief.map((item, index) => <article key={item.label}><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.label}</h3><p>{item.text}</p></article>)}</div>
         </section>
 
         <section className="concept-statement nike-concept"><p>“{project.conceptZh}”</p><h2>{project.conceptEn}</h2><span>Big idea / First-step advantage</span></section>
 
         <section className="project-section art-direction-section">
-          <header><p className="eyebrow">02 / Art direction</p><h2>The body makes<br />the strategy visible.</h2></header>
+          <header><p className="eyebrow">03 / Art direction</p><h2>The body makes<br />the strategy visible.</h2></header>
           <div className="direction-board">
             <figure className="athlete-visual"><Image src={`${basePath}/images/nike/action-cut.png`} alt="Football attacker shifting direction to make a defender commit first" fill sizes="(max-width: 768px) 100vw, 54vw" /><figcaption><span>BODY EVIDENCE / 05</span><strong>Shoulder sells the first direction. Support foot releases the second.</strong></figcaption></figure>
             <div className="direction-rules">{project.artDirection.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
@@ -51,17 +53,15 @@ export default function NikePage() {
         </section>
 
         <section className="project-section workflow-section">
-          <header><p className="eyebrow">03 / AIGC workflow</p><h2>Generation → Direction → Final system.</h2></header>
+          <header><p className="eyebrow">04 / AIGC workflow</p><h2>Generation → Direction → Final system.</h2></header>
           <BeforeAfter generationImage="/images/nike/action-feint.png" directionImage="/images/nike/action-control.png" />
           <div className="workflow-checks">{project.workflow.map((item, index) => <article key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
         </section>
 
         <section className="project-section campaign-section">
-          <header><p className="eyebrow">04 / Campaign system</p><h2>One idea. Seven surfaces.</h2><p>Hover or focus to see the composition tighten around the first-step advantage.</p></header>
+          <header><p className="eyebrow">05 / Campaign system</p><h2>One idea. Seven surfaces.</h2><p>Hover or focus to see the composition tighten around the first-step advantage.</p></header>
           <div className="campaign-grid">{project.deliverables.map((item, index) => <article key={item} tabIndex={0}><span>{String(index + 1).padStart(2, "0")}</span><div className={`campaign-frame ratio-${index % 4}`}><Image src={`${basePath}${campaignImages[index].src}`} alt={campaignImages[index].alt} fill sizes="(max-width: 768px) 100vw, 35vw" /><b>{index === 5 ? "PRODUCT / TRUTH" : "先一步"}</b><i /></div><strong>{item}</strong></article>)}</div>
         </section>
-
-        <ProjectFilmPreview index="05" title="NIKE / BEFORE THEY REACT" duration="50 SEC" src="/videos/nike-final.mp4" poster="/images/nike/action-sprint.png" />
 
         <section className="project-section outcome-section">
           <div><p className="eyebrow">06 / Reflection</p><h2>Brand strategy is<br />the constraint that helps.</h2></div>

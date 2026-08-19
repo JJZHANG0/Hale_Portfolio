@@ -34,7 +34,7 @@ export function PortfolioShell({ children, theme = "home" }: { children: React.R
       <div className={`mobile-menu ${open ? "open" : ""}`} id="mobile-menu" aria-hidden={!open}><nav aria-label="Mobile navigation">{nav.map((item, index) => <Link onClick={() => setOpen(false)} key={item.href} href={item.href}><span>0{index + 1}</span>{item.label}</Link>)}<Link onClick={() => setOpen(false)} href="/#about"><span>05</span>About / Contact</Link></nav></div>
       <div id="main-content">{children}</div>
       <footer className="site-footer" id="contact">
-        <div><p className="eyebrow">Let’s make something worth feeling.</p><h2>Available for internships<br />&amp; collaborations.</h2><a className="footer-email" href="#contact">{profile.email}</a></div>
+        <div><p className="eyebrow">Let’s make something worth feeling.</p><h2>Available for internships<br />&amp; collaborations.</h2><a className="footer-email" href={`mailto:${profile.email}`}>{profile.email}</a></div>
         <div className="footer-meta"><p>{profile.city} / {profile.graduation}</p><p>{profile.school}</p><div><a href="#contact" aria-label="Behance link placeholder">Behance ↗</a><a href="#contact" aria-label="Instagram link placeholder">Instagram ↗</a><a href="#contact" aria-label="Xiaohongshu link placeholder">小红书 ↗</a></div></div>
       </footer>
     </div>
