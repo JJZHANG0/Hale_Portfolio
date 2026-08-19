@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PortfolioShell } from "@/components/PortfolioShell";
+import { ProjectFilmPreview } from "@/components/ProjectFilmPreview";
 import { ProjectHero, ProjectMeta, ProjectNav, PromptExperiment } from "@/components/ProjectParts";
 import { TelemetryLab } from "@/components/ProjectInteractions";
 import { projectDetails } from "@/data/portfolioData";
@@ -51,8 +52,10 @@ export default function F1Page() {
           </div>
         </section>
 
+        <ProjectFilmPreview index="05" title="F1 / BEYOND THE LIMIT" duration="81 SEC" src="/videos/f1-final.mp4" poster="/images/f1/selected/hero-driver.png" />
+
         <section className="project-section outcome-section">
-          <div><p className="eyebrow">05 / Outcome & reflection</p><h2>One drives.<br />A whole team races.</h2></div>
+          <div><p className="eyebrow">06 / Outcome & reflection</p><h2>One drives.<br />A whole team races.</h2></div>
           <div className="outcome-copy">
             <p>The final system is planned as a 60s master with 30s, 15s and 6s cutdowns, plus horizontal and vertical adaptations. AI is assigned to original worlds, atmosphere and motion previsualization; human direction owns continuity, racing logic, editing rhythm and every final brand decision.</p>
             <blockquote>“AI can create spectacle. Direction decides what the spectacle means.”</blockquote>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PortfolioShell } from "@/components/PortfolioShell";
+import { ProjectFilmPreview } from "@/components/ProjectFilmPreview";
 import { ProjectHero, ProjectMeta, ProjectNav } from "@/components/ProjectParts";
 import { BeforeAfter } from "@/components/ProjectInteractions";
 import { projectDetails } from "@/data/portfolioData";
@@ -60,8 +61,10 @@ export default function NikePage() {
           <div className="campaign-grid">{project.deliverables.map((item, index) => <article key={item} tabIndex={0}><span>{String(index + 1).padStart(2, "0")}</span><div className={`campaign-frame ratio-${index % 4}`}><Image src={`${basePath}${campaignImages[index].src}`} alt={campaignImages[index].alt} fill sizes="(max-width: 768px) 100vw, 35vw" /><b>{index === 5 ? "PRODUCT / TRUTH" : "先一步"}</b><i /></div><strong>{item}</strong></article>)}</div>
         </section>
 
+        <ProjectFilmPreview index="05" title="NIKE / BEFORE THEY REACT" duration="50 SEC" src="/videos/nike-final.mp4" poster="/images/nike/action-sprint.png" />
+
         <section className="project-section outcome-section">
-          <div><p className="eyebrow">05 / Reflection</p><h2>Brand strategy is<br />the constraint that helps.</h2></div>
+          <div><p className="eyebrow">06 / Reflection</p><h2>Brand strategy is<br />the constraint that helps.</h2></div>
           <div className="outcome-copy"><p>The campaign rejects generic speed codes in favor of a specific football truth: the attacker wins by making the defender commit first. That idea controls the freeze moments, crop rules, sound hierarchy and campaign copy.</p><blockquote>“Generated frames were rejected when anatomy, product geometry, spatial continuity or the half-step separation could not survive close inspection.”</blockquote><p>Any official production would require licensed Nike assets and final brand approval. This portfolio presentation remains an Academic / Personal Concept Project.</p></div>
         </section>
         <ProjectNav previous={{ href: "/f1", label: "F1" }} next={{ href: "/dimoo", label: "DIMOO" }} />

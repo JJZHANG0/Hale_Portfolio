@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PortfolioShell } from "@/components/PortfolioShell";
+import { ProjectFilmPreview } from "@/components/ProjectFilmPreview";
 import { ProjectHero, ProjectMeta, ProjectNav } from "@/components/ProjectParts";
 import { DimooHero, StoryboardSequence } from "@/components/ProjectInteractions";
 import { projectDetails } from "@/data/portfolioData";
@@ -47,8 +48,10 @@ export default function DimooPage() {
           <div className="continuity-bible"><div><p className="eyebrow">Continuity bible</p><h3>One room. One fold direction. One material logic.</h3></div><ul><li>05:59 → 06:00, night never returns</li><li>Moon enters the first crease and does not reappear</li><li>DIMOO remains 12–16 cm across every shot</li><li>Blue square remains 4 cm with a soft glowing edge</li></ul></div>
         </section>
 
+        <ProjectFilmPreview index="06" title="DIMOO / FOLD THE NIGHT" duration="47 SEC" sourceId="export/UzFfBgAAxJegUEtzTSThk8zT4DCauZXlfNTKOBeeHvRH_qm6Uw" src="/videos/dimoo-final.mp4" poster="/images/dimoo/storyboard/shot-01.png" />
+
         <section className="project-section outcome-section dimoo-outcome">
-          <div><p className="eyebrow">06 / Final reflection</p><h2>AI makes wonder.<br />People give it meaning.</h2></div>
+          <div><p className="eyebrow">07 / Final reflection</p><h2>AI makes wonder.<br />People give it meaning.</h2></div>
           <div className="outcome-copy"><p>The project is valuable not because it generates a night sky, but because it turns one impossible material rule into a complete emotional story. The most important frame is not the city-scale fold; it is the small gesture of pressing the pocket flat.</p><blockquote>“Restraint carries more feeling than another layer of spectacle.”</blockquote><p>Next: refine transitions between the selected frames, validate character scale across close-ups, and complete the edit and sound pass.</p></div>
         </section>
         <ProjectNav previous={{ href: "/nike", label: "Nike" }} next={{ href: "/f1", label: "F1" }} />
